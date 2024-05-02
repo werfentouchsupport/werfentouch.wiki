@@ -1,9 +1,9 @@
-## Documentation for creating new built
+## Documentation for creating a fresh built
 
 ### Steps to follow before running command "electron-pack-w"
-Due to some existing issues related t o**electron-updater** dependency behavior, before creating the build please follow these steps:
+Due to some existing issues related to an incorrect **electron-updater** dependency behavior, before creating the build please follow these steps:
 1. Go to the following file in your werfen-touch-client project:
-**username** = your username in your disc
+**username** = your username
 C:\Users\username\Projects\werfen-touch-client\node_modules\electron-updater\out\NsisUpdater.js
 2. Find this fragment of code and comment out lines (the condition and the closing parenthesis) as in the example included below 
 ***
