@@ -21,8 +21,10 @@ and replace it with:
 
 ` try {`
                   `return JSON.parse((0, zlib_1.gunzipSync)(data).toString());       `
-                 `}`
-
+                 `}`  
+  
+4. Save the changes in the NsisUpdater.js file. 
+  
 These changes are necessary due to **2 issues**:
 * ###  It seems like the differential download for NSIS updater is not working, 
 Since electron-updater takes some time trying differential download before failing and falling back into the full download, the best course of action is to force it always to do the full download. 
