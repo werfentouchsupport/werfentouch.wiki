@@ -5,12 +5,14 @@ Due to some existing issues related t o**electron-updater** dependency behavior,
 1. Go to the following file in your werfen-touch-client project:
 **username** = your username in your disc
 C:\Users\username\Projects\werfen-touch-client\node_modules\electron-updater\out\NsisUpdater.js
-2. Find this fragment of code and comment out lines (the condition and the closing parenthesis) as in the example included below (what should be commented out is in Italic):
+2. Find this fragment of code and comment out lines (the condition and the closing parenthesis) as in the example included below 
 ***
 
-` /* _  if (isWebInstaller || (await this.differentialDownloadInstaller(fileInfo, downloadUpdateOptions, destinationFile, provider))) {*/_
-                    await this.httpExecutor.download(fileInfo.url, destinationFile, downloadOptions);
-             _   /*}*/`_
+` /*if (isWebInstaller || (await this.differentialDownloadInstaller(fileInfo, downloadUpdateOptions, destinationFile, provider))) {*/ 
+***
+
+                    await this.httpExecutor.download(fileInfo.url, destinationFile, downloadOptions);\
+             /*}*/`
 ***
 
 3. Next, find this fragment:
@@ -28,7 +30,7 @@ and replace it with:
                   `return JSON.parse((0, zlib_1.gunzipSync)(data).toString());       `
                  `}`
 
-***
+
 
 These changes are necessary due to the 2 issues:
 * ###  It seems like the differential download for NSIS updater is not working, 
