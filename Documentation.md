@@ -2,32 +2,26 @@
 
 ### Steps to follow before running command "electron-pack-w"
 Due to some existing issues related to an incorrect **electron-updater** dependency behavior, before creating the build please follow these steps:
-1. Go to the following file in your werfen-touch-client project:
-**username** = your username
-C:\Users\username\Projects\werfen-touch-client\node_modules\electron-updater\out\NsisUpdater.js
+1. Go to the following file in your werfen-touch-client project:  
+**username** = your username  
+_C:\Users\username\Projects\werfen-touch-client\node_modules\electron-updater\out\NsisUpdater.js_
 2. Find this fragment of code and comment out lines (the condition and the closing parenthesis) as in the example included below 
-***
 
 ` /*if (isWebInstaller || (await this.differentialDownloadInstaller(fileInfo, downloadUpdateOptions, destinationFile, provider))) {*/`    
                     `await this.httpExecutor.download(fileInfo.url, destinationFile, downloadOptions);`  
             `/*}*/` 
-***
 
 3. Next, find this fragment:
-***
 
 ` try {`
                   `return JSON.parse(zlib_1.gunzipSync(data).toString());         `
                  `}`
-***
 
 and replace it with:
-***
 
 ` try {`
                   `return JSON.parse((0, zlib_1.gunzipSync)(data).toString());       `
                  `}`
-
 
 These changes are necessary due to **2 issues**:
 * ###  It seems like the differential download for NSIS updater is not working, 
